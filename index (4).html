@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Grading System</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Inter',sans-serif;
+  background:linear-gradient(135deg,#0f172a,#1e3a8a,#0f172a);
+  color:white;
+  min-height:100vh;
+  padding:20px;
+} 
+
+/* BACKGROUND IMAGE */
+
+.bg-image{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:url("/IMG_20260507_142946.jpg");
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+  z-index:-1;
+  filter:brightness(0.35);
+}
+
+/* HEADER */
+.header{
+  background:rgba(255,255,255,0.08);
+  backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:25px;
+  padding:20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.4);
+  margin-bottom:25px;
+}
+
+.header img{
+  width:80px;
+  height:80px;
+  border-radius:50%;
+  object-fit:cover;
+  border:3px solid #60a5fa;
+}
+
+.header-text{
+  text-align:center;
+  flex:1;
+}
+
+.header-text h1{
+  font-size:35px;
+  color:#93c5fd;
+  margin-bottom:5px;
+}
+
+.header-text h2{
+  font-size:20px;
+  font-weight:500;
+  color:#ffffff;
+}
+
+.header-text p{
+  color:#cbd5e1;
+  margin-top:5px;
+}
+
+/* CARD */
+.container{
+  max-width:1400px;
+  margin:auto;
+}
+
+.card{
+  background:rgba(255,255,255,0.08);
+  backdrop-filter:blur(10px);
+  border-radius:25px;
+  padding:25px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.4);
+  overflow:auto;
+}
+
+/* BUTTONS */
+.top-buttons{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-bottom:20px;
+}
+
+button{
+  border:none;
+  padding:12px 18px;
+  border-radius:12px;
+  cursor:pointer;
+  font-weight:600;
+  transition:0.3s;
+  color:white;
+}
+
+.add-btn{
+  background:#2563eb;
+}
+
+.add-btn:hover{
+  background:#1d4ed8;
+}
+
+.save-btn{
+  background:#059669;
+}
+
+.save-btn:hover{
+  background:#047857;
+}
+
+.clear-btn{
+  background:#dc2626;
+}
+
+.clear-btn:hover{
+  background:#b91c1c;
+}
+
+/* TABLE */
+table{
+  width:100%;
+  border-collapse:collapse;
+  min-width:1200px;
+}
+
+th{
+  background:#1e40af;
+  padding:15px;
+  font-size:14px;
+  color:white;
+}
+
+td{
+  padding:12px;
+  text-align:center;
+  border-bottom:1px solid rgba(255,255,255,0.1);
+}
+
+tr:hover{
+  background:rgba(255,255,255,0.05);
+}
+
+input{
+  width:100%;
+  padding:10px;
+  border:none;
+  border-radius:10px;
+  text-align:center;
+  background:rgba(255,255,255,0.1);
+  color:white;
+  font-size:14px;
+}
+
+input:focus{
+  outline:none;
+  border:2px solid #60a5fa;
+}
+
+/* CATEGORY BUTTONS */
+.small-btn{
+  background:#3b82f6;
+  padding:8px 10px;
+  font-size:12px;
+}
+
+.small-btn:hover{
+  background:#2563eb;
+}
+
+/* FINAL GRADE */
+.final-grade{
+  font-size:18px;
+  font-weight:bold;
+  color:#93c5fd;
+}
+
+/* FOOTER */
+.footer{
+  text-align:center;
+  margin-top:25px;
+  color:#cbd5e1;
+}
+
+@media(max-width:768px){
+
+  .header{
+    flex-direction:column;
+    text-align:center;
+  }
+
+  .header-text h1{
+    font-size:25px;
+  }
+
+  .header-text h2{
+    font-size:16px;
+  }
+
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg-image"></div>
+  
+
+<!-- HEADER -->
+<div class="header">
+
+  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQSVtkbce6iwzQHscr2_kF--q7aMqITwEa5PYM9ynyL6nthaalGkea6URM&s=10">
+
+  <div class="header-text">
+    <h1>STUDENT GRADING SYSTEM</h1>
+    <h2>Passi City College</h2>
+    <p>School of Information and Communication Technology</p>
+  </div>
+
+  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcREOH5CVgaIX-x2EgRynQ_ik8PTv9mvAelqvPyGAL4eIQpiluzW0rPxaQ&s=10">
+
+</div>
+
+<div class="container">
+
+<div class="card">
+
+<!-- BUTTONS -->
+<div class="top-buttons">
+  <button class="add-btn" onclick="addStudent()">+ Add Student</button>
+  <button class="save-btn" onclick="saveData()">💾 Save Students</button>
+  <button class="clear-btn" onclick="clearAll()">🗑 Delete All Students</button>
+</div>
+
+<!-- TABLE -->
+<table id="studentTable">
+
+<thead>
+<tr>
+  <th>Name</th>
+  <th>Section</th>
+
+  <th>
+    Quiz (10%)
+    <br><br>
+    <button class="small-btn" onclick="addColumn('quiz')">+ Quiz</button>
+  </th>
+
+  <th>
+    Laboratory (30%)
+    <br><br>
+    <button class="small-btn" onclick="addColumn('lab')">+ Lab</button>
+  </th>
+
+  <th>
+    Assignment (20%)
+    <br><br>
+    <button class="small-btn" onclick="addColumn('assignment')">+ Assignment</button>
+  </th>
+
+  <th>Attendance (10%)</th>
+  <th>Major Exam (30%)</th>
+  <th>Final Grade</th>
+  <th>Action</th>
+
+</tr>
+</thead>
+
+<tbody></tbody>
+
+</table>
+
+</div>
+
+
+<div class="footer">
+  © 2026 Passi City College Grading System
+</div>
+
+</div>
+
+<script>
+
+let quizCount = 1;
+let labCount = 1;
+let assignmentCount = 1;
+
+function addStudent(student = {}){
+
+  const tbody = document.querySelector("#studentTable tbody");
+
+  const row = document.createElement("tr");
+
+  row.innerHTML = `
+  
+  <td>
+    <input type="text" class="name" value="${student.name || ''}" placeholder="Student Name">
+  </td>
+
+  <td>
+    <input type="text" class="section" value="${student.section || ''}" placeholder="Section">
+  </td>
+
+  <td class="quiz-area">
+    <input type="number" class="quiz" placeholder="Q1" oninput="calculate(this)">
+  </td>
+
+  <td class="lab-area">
+    <input type="number" class="lab" placeholder="L1" oninput="calculate(this)">
+  </td>
+
+  <td class="assignment-area">
+    <input type="number" class="assignment" placeholder="A1" oninput="calculate(this)">
+  </td>
+
+  <td>
+    <input type="number" class="attendance" placeholder="0-100" oninput="calculate(this)">
+  </td>
+
+  <td>
+    <input type="number" class="exam" placeholder="0-100" oninput="calculate(this)">
+  </td>
+
+  <td class="final-grade">0.00</td>
+
+  <td>
+    <button class="clear-btn" onclick="deleteStudent(this)">Delete</button>
+  </td>
+
+  `;
+
+  tbody.appendChild(row);
+
+  saveData();
+}
+
+function addColumn(type){
+
+  const rows = document.querySelectorAll("#studentTable tbody tr");
+
+  if(type === "quiz"){
+    quizCount++;
+
+    rows.forEach(row=>{
+      const area = row.querySelector(".quiz-area");
+
+      area.innerHTML += `
+      <br><br>
+      <input type="number"
+      class="quiz"
+      placeholder="Q${quizCount}"
+      oninput="calculate(this)">
+      `;
+    });
+  }
+
+  if(type === "lab"){
+    labCount++;
+
+    rows.forEach(row=>{
+      const area = row.querySelector(".lab-area");
+
+      area.innerHTML += `
+      <br><br>
+      <input type="number"
+      class="lab"
+      placeholder="L${labCount}"
+      oninput="calculate(this)">
+      `;
+    });
+  }
+
+  if(type === "assignment"){
+    assignmentCount++;
+
+    rows.forEach(row=>{
+      const area = row.querySelector(".assignment-area");
+
+      area.innerHTML += `
+      <br><br>
+      <input type="number"
+      class="assignment"
+      placeholder="A${assignmentCount}"
+      oninput="calculate(this)">
+      `;
+    });
+  }
+
+}
+
+function average(inputs){
+
+  let total = 0;
+
+  inputs.forEach(input=>{
+    total += parseFloat(input.value) || 0;
+  });
+
+  const max = inputs.length * 100;
+
+  if(max === 0) return 0;
+
+  return (total / max) * 100;
+}
+
+function calculate(element){
+
+  const row = element.closest("tr");
+
+  const quizInputs = row.querySelectorAll(".quiz");
+  const labInputs = row.querySelectorAll(".lab");
+  const assignmentInputs = row.querySelectorAll(".assignment");
+
+  const attendance = parseFloat(row.querySelector(".attendance").value) || 0;
+  const exam = parseFloat(row.querySelector(".exam").value) || 0;
+
+  const quizAverage = average(quizInputs);
+  const labAverage = average(labInputs);
+  const assignmentAverage = average(assignmentInputs);
+
+  const finalGrade =
+    (quizAverage * 0.10) +
+    (labAverage * 0.30) +
+    (assignmentAverage * 0.20) +
+    (attendance * 0.10) +
+    (exam * 0.30);
+
+  row.querySelector(".final-grade").innerText =
+    finalGrade.toFixed(2);
+
+  saveData();
+}
+
+function deleteStudent(button){
+
+  button.closest("tr").remove();
+
+  saveData();
+}
+
+function saveData(){
+
+  const rows = document.querySelectorAll("#studentTable tbody tr");
+
+  const students = [];
+
+  rows.forEach(row=>{
+
+    const student = {
+
+      name: row.querySelector(".name").value,
+      section: row.querySelector(".section").value,
+
+      quizzes: [...row.querySelectorAll(".quiz")].map(i=>i.value),
+
+      labs: [...row.querySelectorAll(".lab")].map(i=>i.value),
+
+      assignments: [...row.querySelectorAll(".assignment")].map(i=>i.value),
+
+      attendance: row.querySelector(".attendance").value,
+
+      exam: row.querySelector(".exam").value,
+
+      finalGrade: row.querySelector(".final-grade").innerText
+
+    };
+
+    students.push(student);
+
+  });
+
+  localStorage.setItem("gradingData", JSON.stringify(students));
+
+}
+
+function loadData(){
+
+  const saved = JSON.parse(localStorage.getItem("gradingData"));
+
+  if(saved){
+
+    saved.forEach(student=>{
+
+      addStudent(student);
+
+      const row =
+      document.querySelector("#studentTable tbody tr:last-child");
+
+      // QUIZZES
+      const quizArea = row.querySelector(".quiz-area");
+      quizArea.innerHTML = "";
+
+      student.quizzes.forEach((q,index)=>{
+
+        quizArea.innerHTML += `
+        <input type="number"
+        class="quiz"
+        value="${q}"
+        placeholder="Q${index+1}"
+        oninput="calculate(this)">
+        <br><br>
+        `;
+      });
+
+      // LABS
+      const labArea = row.querySelector(".lab-area");
+      labArea.innerHTML = "";
+
+      student.labs.forEach((l,index)=>{
+
+        labArea.innerHTML += `
+        <input type="number"
+        class="lab"
+        value="${l}"
+        placeholder="L${index+1}"
+        oninput="calculate(this)">
+        <br><br>
+        `;
+      });
+
+      // ASSIGNMENTS
+      const assignmentArea = row.querySelector(".assignment-area");
+      assignmentArea.innerHTML = "";
+
+      student.assignments.forEach((a,index)=>{
+
+        assignmentArea.innerHTML += `
+        <input type="number"
+        class="assignment"
+        value="${a}"
+        placeholder="A${index+1}"
+        oninput="calculate(this)">
+        <br><br>
+        `;
+      });
+
+      row.querySelector(".attendance").value =
+      student.attendance;
+
+      row.querySelector(".exam").value =
+      student.exam;
+
+      row.querySelector(".final-grade").innerText =
+      student.finalGrade;
+
+    });
+
+  }
+
+}
+
+function clearAll(){
+
+  if(confirm("Delete all students?")){
+
+    document.querySelector("#studentTable tbody").innerHTML = "";
+
+    localStorage.removeItem("gradingData");
+
+  }
+
+}
+
+window.onload = loadData;
+
+</script>
+
+</body>
+</html>
